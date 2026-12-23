@@ -1,0 +1,35 @@
+# Build outputs and binaries
+*.exe
+*.obj
+*.pdb
+*.ilk
+*.iobj
+*.ipdb
+*.lib
+*.dll
+*.exp
+*.out
+
+# Visual Studio Open Folder caches & local state (keep shared tasks and launch)
+.vs/*
+!.vs/tasks.vs.json
+!.vs/launch.vs.json
+
+# Visual Studio / database / temp files
+*.suo
+*.user
+*.userosscache
+*.db
+*.db-shm
+*.db-wal
+*.opendb
+*.vsidx
+*.sqlite
+*.log
+*.tmp
+
+# Google Drive / OS clutter
+.tmp.driveupload/
+desktop.ini
+Thumbs.db
+.DS_Store
