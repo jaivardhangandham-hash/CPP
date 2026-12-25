@@ -1,6 +1,10 @@
 # Build outputs and binaries
 build/out/
 out/
+x64/
+x86/
+Debug/
+Release/
 *.exe
 *.obj
 *.pdb
@@ -13,12 +17,18 @@ out/
 *.out
 *.tlog
 *.idb
+*.recipe
+*.lastbuildstate
 
 # Visual Studio caches & local state
+**/.vs/
 .vs/
 build/.vs/
+ipch/
+*.ipch
 *.suo
 *.user
+*.vcxproj.user
 *.userosscache
 *.db
 *.db-shm
@@ -26,11 +36,15 @@ build/.vs/
 *.opendb
 *.vsidx
 *.sqlite
+*.sdf
+*.opensdf
+*.VC.db*
 *.log
 *.tmp
 
 # Google Drive / OS clutter
 .tmp.driveupload/
+.tmp.drivedownload/
 desktop.ini
 Thumbs.db
 .DS_Store
