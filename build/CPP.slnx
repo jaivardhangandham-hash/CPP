@@ -3,5 +3,6 @@
     <Platform Name="x64" />
   </Configurations>
   <Folder Name="/LET US C++/C1/">
+    <Project Path="projects/C1_2.vcxproj" Id="CBDACA47-9A10-BB4E-9581-D31631ED9A12" />
   </Folder>
 </Solution>
