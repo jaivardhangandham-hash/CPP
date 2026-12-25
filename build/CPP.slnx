@@ -4,5 +4,6 @@
   </Configurations>
   <Folder Name="/LET US C++/C1/">
     <Project Path="projects/C1_2.vcxproj" Id="CBDACA47-9A10-BB4E-9581-D31631ED9A12" />
+    <Project Path="projects/C1_square.vcxproj" Id="58708C5D-BA2C-1A70-801E-688088839347" />
   </Folder>
 </Solution>
