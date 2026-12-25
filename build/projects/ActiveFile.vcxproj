@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>18.0</VCProjectVersion>
+    <ProjectGuid>{9D5B6210-1A2E-4F3B-8C77-A1C7E5F0A001}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>ActiveFile</RootNamespace>
+    <ProjectName>ActiveFile</ProjectName>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <DisableFastUpToDateCheck>true</DisableFastUpToDateCheck>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <OutDir>$(ProjectDir)..\out\bin\$(Configuration)\$(ProjectName)\</OutDir>
+    <IntDir>$(ProjectDir)..\out\obj\$(Configuration)\$(ProjectName)\</IntDir>
+    <TargetName>$(ProjectName)</TargetName>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <OutDir>$(ProjectDir)..\out\bin\$(Configuration)\$(ProjectName)\</OutDir>
+    <IntDir>$(ProjectDir)..\out\obj\$(Configuration)\$(ProjectName)\</IntDir>
+    <TargetName>$(ProjectName)</TargetName>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalOptions>/utf-8 /diagnostics:caret %(AdditionalOptions)</AdditionalOptions>
+      <DebugInformationFormat>OldStyle</DebugInformationFormat>
+      <ForceSynchronousPDBWrites>true</ForceSynchronousPDBWrites>
+      <Optimization>Disabled</Optimization>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalOptions>/utf-8 /diagnostics:caret %(AdditionalOptions)</AdditionalOptions>
+      <DebugInformationFormat>OldStyle</DebugInformationFormat>
+      <ForceSynchronousPDBWrites>true</ForceSynchronousPDBWrites>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Target Name="ResolveActiveCppFile" BeforeTargets="BeforeClCompile;ComputeCLInputPDBName;SelectClCompile" Condition="'$(DesignTimeBuild)' != 'true'">
+    <PropertyGroup>
+      <_OverrideArg Condition="'$(ActiveSourceOverride)'!=''"> -OverrideFile &quot;$(ActiveSourceOverride)&quot;</_OverrideArg>
+      <_FallbackFlag Condition="'$(BuildingInsideVisualStudio)'!='true'"> -AllowFallback</_FallbackFlag>
+      <_LastActivePath>$(IntDir)last_active_file.txt</_LastActivePath>
+      <_ResolvedPath>$(IntDir)resolved_active_file.txt</_ResolvedPath>
+    </PropertyGroup>
+    <MakeDir Directories="$(IntDir)" Condition="!Exists('$(IntDir)')" />
+    <Exec Command="powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -File &quot;$(ProjectDir)..\get_active_file.ps1&quot; -SolutionRoot &quot;$(ProjectDir)..\..&quot; -FallbackFile &quot;$(_LastActivePath)&quot; -OutputFile &quot;$(_ResolvedPath)&quot;$(_OverrideArg)$(_FallbackFlag)" />
+    <PropertyGroup>
+      <ActiveSourceFile Condition="Exists('$(_ResolvedPath)')">$([System.IO.File]::ReadAllText('$(_ResolvedPath)').Trim())</ActiveSourceFile>
+    </PropertyGroup>
+    <Error Condition="'$(ActiveSourceFile)'=='' Or !Exists('$(ActiveSourceFile)')" Text="Could not resolve an active .cpp file. Open or select a .cpp file in Visual Studio." />
+    <PropertyGroup>
+      <ActiveFileName>$([System.IO.Path]::GetFileName('$(ActiveSourceFile)'))</ActiveFileName>
+      <ActiveFileMacro>$(ActiveFileName.Replace('\', '\\').Replace('&quot;', '\&quot;'))</ActiveFileMacro>
+      <_PreviousActiveFile Condition="Exists('$(_LastActivePath)')">$([System.IO.File]::ReadAllText('$(_LastActivePath)').Trim())</_PreviousActiveFile>
+    </PropertyGroup>
+    <Message Importance="High" Text="ActiveFile -&gt; $(ActiveSourceFile)" />
+    <WriteLinesToFile Condition="'$(_PreviousActiveFile)'!='$(ActiveSourceFile)'" File="$(_LastActivePath)" Lines="$(ActiveSourceFile)" Overwrite="true" />
+    <Delete Condition="'$(_PreviousActiveFile)'!='$(ActiveSourceFile)' And Exists('$(IntDir)active_source.obj')" Files="$(IntDir)active_source.obj" />
+    <Delete Condition="'$(_PreviousActiveFile)'!='$(ActiveSourceFile)' And Exists('$(IntDir)console_decorator.obj')" Files="$(IntDir)console_decorator.obj" />
+    <Delete Condition="'$(_PreviousActiveFile)'!='$(ActiveSourceFile)' And Exists('$(TargetPath)')" Files="$(TargetPath)" />
+    <ItemGroup>
+      <ClCompile Remove="@(ClCompile)" />
+      <ClCompile Include="$(ActiveSourceFile)">
+        <ObjectFileName>$(IntDir)active_source.obj</ObjectFileName>
+      </ClCompile>
+      <ClCompile Include="..\console_decorator.cpp">
+        <ObjectFileName>$(IntDir)console_decorator.obj</ObjectFileName>
+        <AdditionalOptions>&quot;/DAPP_SOURCE_FILE=\&quot;$(ActiveFileMacro)\&quot;&quot; %(AdditionalOptions)</AdditionalOptions>
+      </ClCompile>
+    </ItemGroup>
+  </Target>
+</Project>

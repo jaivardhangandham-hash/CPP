@@ -2,8 +2,10 @@
   <Configurations>
     <Platform Name="x64" />
   </Configurations>
+  <Project Path="projects/ActiveFile.vcxproj" Id="9D5B6210-1A2E-4F3B-8C77-A1C7E5F0A001" />
   <Folder Name="/LET US C++/C1/">
-    <Project Path="projects/C1_2.vcxproj" Id="CBDACA47-9A10-BB4E-9581-D31631ED9A12" />
+    <Project Path="projects/C1_name.vcxproj" Id="838D1CE6-99AE-C067-2D7B-0EBA93B24CF8" />
+    <Project Path="projects/C1_sizeof.vcxproj" Id="0C1F38B6-11C6-E181-9F77-A7D516E3E11D" />
     <Project Path="projects/C1_square.vcxproj" Id="58708C5D-BA2C-1A70-801E-688088839347" />
   </Folder>
 </Solution>

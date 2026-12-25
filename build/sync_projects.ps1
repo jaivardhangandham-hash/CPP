@@ -41,11 +41,13 @@ function Get-SanitizedName([string]$Raw) {
     return $name
 }
 
-# Collect all .cpp files outside build\, .vs\, .git\, out\
-$cppFiles = Get-ChildItem -LiteralPath $Root -Filter '*.cpp' -Recurse -File |
+# Collect all .cpp / .cc / .cxx files outside build\, .vs\, .git\, out\
+$validExts = @('.cpp', '.cc', '.cxx')
+$cppFiles = Get-ChildItem -LiteralPath $Root -Recurse -File |
     Where-Object {
         $rel = $_.FullName.Substring($Root.Length).TrimStart('\', '/')
-        $rel -notmatch '^(build|out|\.vs|\.git)(?:[\\/]|$)'
+        ($validExts -contains $_.Extension.ToLowerInvariant()) -and
+        ($rel -notmatch '^(build|out|\.vs|\.git)(?:[\\/]|$)')
     } |
     Sort-Object FullName
 
@@ -146,7 +148,8 @@ foreach ($file in $cppFiles) {
       <LanguageStandard>stdcpp20</LanguageStandard>
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <AdditionalOptions>/utf-8 /diagnostics:caret %(AdditionalOptions)</AdditionalOptions>
-      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <DebugInformationFormat>OldStyle</DebugInformationFormat>
+      <ForceSynchronousPDBWrites>true</ForceSynchronousPDBWrites>
       <Optimization>Disabled</Optimization>
     </ClCompile>
     <Link>
@@ -162,6 +165,8 @@ foreach ($file in $cppFiles) {
       <LanguageStandard>stdcpp20</LanguageStandard>
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <AdditionalOptions>/utf-8 /diagnostics:caret %(AdditionalOptions)</AdditionalOptions>
+      <DebugInformationFormat>OldStyle</DebugInformationFormat>
+      <ForceSynchronousPDBWrites>true</ForceSynchronousPDBWrites>
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
     </ClCompile>
@@ -197,8 +202,9 @@ foreach ($file in $cppFiles) {
     }
 }
 
-# Remove stale .vcxproj files whose source .cpp no longer exists
-$validFiles = @($entries | ForEach-Object { "$($_.Name).vcxproj".ToLowerInvariant() })
+# Remove stale .vcxproj files whose source .cpp no longer exists (keep ActiveFile.vcxproj)
+$protectedFiles = @('activefile.vcxproj')
+$validFiles = @($entries | ForEach-Object { "$($_.Name).vcxproj".ToLowerInvariant() }) + $protectedFiles
 Get-ChildItem -LiteralPath $ProjectsDir -Filter '*.vcxproj' -File | ForEach-Object {
     if ($_.Name.ToLowerInvariant() -notin $validFiles) {
         Remove-Item -LiteralPath $_.FullName -Force
@@ -216,6 +222,11 @@ $sb = New-Object System.Text.StringBuilder
 [void]$sb.AppendLine('  <Configurations>')
 [void]$sb.AppendLine('    <Platform Name="x64" />')
 [void]$sb.AppendLine('  </Configurations>')
+
+$activeProjPath = Join-Path $ProjectsDir 'ActiveFile.vcxproj'
+if (Test-Path -LiteralPath $activeProjPath) {
+    [void]$sb.AppendLine('  <Project Path="projects/ActiveFile.vcxproj" Id="9D5B6210-1A2E-4F3B-8C77-A1C7E5F0A001" />')
+}
 
 $rootEntries = @($entries | Where-Object { -not $_.Folder })
 foreach ($e in $rootEntries) {
