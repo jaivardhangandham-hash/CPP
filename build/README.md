@@ -1,25 +1,19 @@
-# CPP (Visual Studio 2026 — Open Folder Mode)
+# `build\` — Visual Studio 2026 Solution Setup
 
-Your `.cpp` files sit right at the root of `C:\Users\Gandham\Desktop\JAI CODE\CPP`. Everything else lives in `build\` (except `.gitignore` and Visual Studio's hidden `.vs\` folder, which Visual Studio requires at root).
+Everything for building and running your C++ files lives inside this folder so the root folder stays clean.
 
-## Folder Layout
+## Contents
 
-```text
-CPP/
-├── 1.cpp, 2.cpp, 3.cpp  # Your C++ files
-├── .gitignore           # Ignores build binaries, VS caches, and OS clutter
-├── build/               # run_cpp.ps1, debug_active.exe/.pdb, README.md, and config files
-└── .vs/                 # Hidden by Visual Studio (tasks.vs.json, launch.vs.json + VS cache)
-```
+- `CPP.slnx` — Visual Studio 2026 solution (double-click to open).
+- `projects\` — One tiny `.vcxproj` per `.cpp` file (auto-managed by `sync_projects.ps1`).
+- `out\` — Compiled `.exe`, `.obj`, and `.pdb` outputs (gitignored).
+- `sync_projects.ps1` / `Sync Projects.cmd` — Scans all `.cpp` files outside `build\` and updates `CPP.slnx` and `projects\`.
+- `.clang-format` / `.editorconfig` — Formatting rules.
 
-## Notes on Config Files in `build\`
+## Daily Workflow
 
-- `build\run_cpp.ps1` compiles every `.cpp` file with MSVC `v145`, C++20 (`/std:c++20 /W4 /sdl /permissive- /utf-8`), regardless of where `CppProperties.json` sits.
-- Visual Studio only auto-applies `CppProperties.json`, `.clang-format`, and `.editorconfig` to root `.cpp` files when those files are placed at the root. If you ever want custom C++20 IntelliSense/formatting auto-applied at root again, move those three back to `CPP\`.
-
-## Run & Debug
-
-- **Create a file**: Right-click `CPP` in Solution Explorer → **Add → New File...** (e.g., `4.cpp`).
-- **Run**: Right-click any `.cpp` file → **Run C++ (Windows Terminal)** (or **Run C++ (Output Pane)**).
-- **Debug (F5)**: Right-click the `.cpp` file → **Build Active C++ (for F5 Debug)**, select **Debug Active C++ (F5)** in **Select Startup Item...**, and press **F5**.
-- **Clean**: Right-click the root `CPP` folder → **Clean C++ Build Cache** (only removes generated binaries/cache — keeps scripts and docs inside `build\`).
+1. Open **`build\CPP.slnx`** in Visual Studio 2026.
+2. In **Solution Explorer**, right-click the project you want (`C1_2`, `C1_square`, etc.) → **Set as Startup Project**.
+3. Click **`▶ Local Windows Debugger`** (`F5`) to auto-recompile and debug with breakpoints, or **`▷`** (`Ctrl+F5`) to auto-recompile and run.
+4. On compile errors, Visual Studio opens the **Error List** and stops (`doNotLaunch`) — never runs a stale executable.
+5. After adding, renaming, or deleting `.cpp` files, double-click **`build\Sync Projects.cmd`** (then click Reload if Visual Studio prompts).
